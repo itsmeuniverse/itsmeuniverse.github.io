@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=202612171300">
+  <link rel="stylesheet" href="css/site.css?v=202612171900">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     (function () {
@@ -34,9 +34,9 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#">Woojoo Na</a>
       <nav aria-label="Sections">
+        <a href="#news">News</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
-        <a href="#news">News</a>
         <a href="resume/CV_Woojoo_Na.pdf?v=202612171420">CV</a>
         <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
@@ -86,6 +86,27 @@
       <figure class="portrait">
         <img src="images/woojoo.jpg" alt="Portrait of Woojoo Na" width="240" height="300">
       </figure>
+    </section>
+
+    <!-- ============================== NEWS ============================== -->
+    <section id="news" class="block news-block">
+      <h2>Recent news</h2>
+      <ul class="news">
+        <li><time>Dec 2026</time><span><a href="#moe"><b>HYPERSPACE</b></a> (optimality and load balance of group-limited routing in mixture-of-experts) was accepted at ICLR 2027.</span></li>
+        <li><time>Jul 2026</time><span>Presented <b>ITSPACE</b> as a poster at ICML 2026 in Seoul. <a href="https://arxiv.org/abs/2606.30523">arXiv</a></span></li>
+        <li><time>May 2026</time><span><b>ITSPACE</b> was accepted at ICML 2026. <a href="https://openreview.net/forum?id=BdCjuNqZst">OpenReview</a></span></li>
+      </ul>
+      <details class="news-more">
+        <summary>Earlier news</summary>
+        <ul class="news">
+          <li><time>Sep 2024</time><span>Joined <a href="https://www.northeastern.edu/">Northeastern University</a> as a PhD student.</span></li>
+          <li><time>Aug 2021</time><span>Discharged from the Korean Army as Sergeant after 18 months of service.</span></li>
+          <li><time>Feb 2020</time><span>Joined the Korean Army to serve as a fire direction operator in artillery.</span></li>
+          <li><time>Jan 2020</time><span>Presented our cryptography work at <a href="https://cms.ewha.ac.kr/user/indexSub.action?codyMenuSeq=9524012&amp;siteId=hsl&amp;menuUIType=top">Ewha Womans University</a>.</span></li>
+          <li><time>Dec 2019</time><span>Presented at the <a href="https://malb.io/imacc2019/">17th IMA International Conference on Cryptography and Coding</a>.</span></li>
+          <li><time>Jul 2019</time><span>Graduated from <a href="https://www.ox.ac.uk/">the University of Oxford</a> with a B.A. (Hons) in Mathematics.</span></li>
+        </ul>
+      </details>
     </section>
 
     <!-- ============================== RESEARCH ============================== -->
@@ -376,22 +397,9 @@
       </ul>
     </section>
 
-    <!-- ============================== NEWS + TALKS ============================== -->
+    <!-- ============================== TALKS + EDUCATION ============================== -->
     <div class="two-col">
-      <section id="news" class="block">
-        <h2>News</h2>
-        <ul class="news">
-          <li><time>Dec 2026</time><span><b>HYPERSPACE</b> (optimality and load balance of group-limited routing in mixture-of-experts) was accepted at ICLR 2027.</span></li>
-          <li><time>Jul 2026</time><span>Presented <b>ITSPACE</b> as a poster at ICML 2026 in Seoul. <a href="https://arxiv.org/abs/2606.30523">arXiv</a></span></li>
-          <li><time>May 2026</time><span><b>ITSPACE</b> was accepted at ICML 2026. <a href="https://openreview.net/forum?id=BdCjuNqZst">OpenReview</a></span></li>
-          <li><time>Sep 2024</time><span>Joined <a href="https://www.northeastern.edu/">Northeastern University</a> as a PhD student.</span></li>
-          <li><time>Aug 2021</time><span>Discharged from the Korean Army as Sergeant after 18 months of service.</span></li>
-          <li><time>Feb 2020</time><span>Joined the Korean Army to serve as a fire direction operator in artillery.</span></li>
-          <li><time>Jan 2020</time><span>Presented our cryptography work at <a href="https://cms.ewha.ac.kr/user/indexSub.action?codyMenuSeq=9524012&amp;siteId=hsl&amp;menuUIType=top">Ewha Womans University</a>.</span></li>
-          <li><time>Dec 2019</time><span>Presented at the <a href="https://malb.io/imacc2019/">17th IMA International Conference on Cryptography and Coding</a>.</span></li>
-          <li><time>Jul 2019</time><span>Graduated from <a href="https://www.ox.ac.uk/">the University of Oxford</a> with a B.A. (Hons) in Mathematics.</span></li>
-        </ul>
-      </section>
+
 
       <section id="talks" class="block">
         <h2>Talks</h2>
@@ -409,8 +417,10 @@
             <span class="tmeta">17th IMA International Conference on Cryptography and Coding &middot; Dec 2019</span>
           </li>
         </ul>
+      </section>
 
-        <h2 class="mt">Education</h2>
+      <section id="education" class="block">
+        <h2>Education</h2>
         <ul class="talks">
           <li>
             <span class="ttitle">Ph.D. in Electrical and Computer Engineering</span>
