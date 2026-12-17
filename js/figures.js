@@ -396,10 +396,14 @@
       }
       // header
       ctx.textAlign = 'left'; ctx.font = '12px Inter, system-ui, sans-serif'; ctx.fillStyle = C.muted;
-      ctx.fillText(s.round === 0 ? 'greedy: each token takes its best group' : (s.balanced ? 'balanced after ' + s.round + ' price updates' : 'price update ' + s.round), 10, 18);
+      var head = s.round === 0 ? 'greedy: each token takes its best group' : (s.balanced ? 'balanced after ' + s.round + ' price updates' : 'price update ' + s.round);
+      ctx.fillText(head, 10, 18);
+      // legend: same line when it fits, otherwise on its own line below
+      var lw = ctx.measureText('● first choice').width + ctx.measureText('● moved').width + 14;
+      var ly = ctx.measureText('greedy: each token takes its best group').width + lw + 34 > w ? 34 : 18;
       ctx.textAlign = 'right';
-      ctx.fillStyle = C.accent; ctx.fillText('● first choice', w - 92, 18);
-      ctx.fillStyle = C.warm; ctx.fillText('● moved', w - 10, 18);
+      ctx.fillStyle = C.warm; ctx.fillText('● moved', w - 10, ly);
+      ctx.fillStyle = C.accent; ctx.fillText('● first choice', w - 24 - ctx.measureText('● moved').width, ly);
       f.dirty = true; // keep easing toward targets
     }
   };
