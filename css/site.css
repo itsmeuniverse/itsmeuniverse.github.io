@@ -304,3 +304,10 @@ h3.sub { font-family: var(--serif); font-size: 21px; font-weight: 600; margin: 3
 .intro .tagline { margin: 6px 0 14px; }
 .intro .bio-lead { font-family: var(--serif); font-size: 32px; line-height: 1.22; letter-spacing: -0.02em; margin-bottom: 20px !important; max-width: 20em; text-wrap: balance; }
 @media (max-width: 860px) { .intro .bio-lead { font-size: 27px; } }
+
+/* ---------- recent news near the top ---------- */
+.news-block .news li:first-child span { font-weight: 500; }
+.news-more { margin-top: 6px; }
+.news-more summary { cursor: pointer; font-family: var(--sans); font-size: 13.5px; color: var(--muted); padding: 6px 0; }
+.news-more summary:hover { color: var(--accent); }
+.news-more .news { margin-top: 4px; }

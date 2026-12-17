@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=202611241110">
+  <link rel="stylesheet" href="css/site.css?v=202612171900">
   <script>
     // Apply the saved theme before first paint to avoid a flash.
     (function () {
@@ -34,10 +34,10 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#">Woojoo Na</a>
       <nav aria-label="Sections">
+        <a href="#news">News</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
-        <a href="#news">News</a>
-        <a href="resume/CV_Woojoo_Na.pdf?v=202612150745">CV</a>
+        <a href="resume/CV_Woojoo_Na.pdf?v=202612171420">CV</a>
         <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -75,7 +75,7 @@
         <ul class="contact" aria-label="Links">
           <li><a href="mailto:na.w@northeastern.edu">
             <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>Email</a></li>
-          <li><a href="resume/CV_Woojoo_Na.pdf?v=202612150745">
+          <li><a href="resume/CV_Woojoo_Na.pdf?v=202612171420">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>CV</a></li>
           <li><a href="https://scholar.google.com/citations?user=VjtokXUAAAAJ">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 4l10 5.5L12 15z"/><path d="M6 11.7V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.3"/></svg>Google Scholar</a></li>
@@ -86,6 +86,27 @@
       <figure class="portrait">
         <img src="images/woojoo.jpg" alt="Portrait of Woojoo Na" width="240" height="300">
       </figure>
+    </section>
+
+    <!-- ============================== NEWS ============================== -->
+    <section id="news" class="block news-block">
+      <h2>Recent news</h2>
+      <ul class="news">
+        <li><time>Dec 2026</time><span><a href="#moe"><b>HYPERSPACE</b></a> (optimality and load balance of group-limited routing in mixture-of-experts) was accepted at ICLR 2027.</span></li>
+        <li><time>Jul 2026</time><span>Presented <b>ITSPACE</b> as a poster at ICML 2026 in Seoul. <a href="https://arxiv.org/abs/2606.30523">arXiv</a></span></li>
+        <li><time>May 2026</time><span><b>ITSPACE</b> was accepted at ICML 2026. <a href="https://openreview.net/forum?id=BdCjuNqZst">OpenReview</a></span></li>
+      </ul>
+      <details class="news-more">
+        <summary>Earlier news</summary>
+        <ul class="news">
+          <li><time>Sep 2024</time><span>Joined <a href="https://www.northeastern.edu/">Northeastern University</a> as a PhD student.</span></li>
+          <li><time>Aug 2021</time><span>Discharged from the Korean Army as Sergeant after 18 months of service.</span></li>
+          <li><time>Feb 2020</time><span>Joined the Korean Army to serve as a fire direction operator in artillery.</span></li>
+          <li><time>Jan 2020</time><span>Presented our cryptography work at <a href="https://cms.ewha.ac.kr/user/indexSub.action?codyMenuSeq=9524012&amp;siteId=hsl&amp;menuUIType=top">Ewha Womans University</a>.</span></li>
+          <li><time>Dec 2019</time><span>Presented at the <a href="https://malb.io/imacc2019/">17th IMA International Conference on Cryptography and Coding</a>.</span></li>
+          <li><time>Jul 2019</time><span>Graduated from <a href="https://www.ox.ac.uk/">the University of Oxford</a> with a B.A. (Hons) in Mathematics.</span></li>
+        </ul>
+      </details>
     </section>
 
     <!-- ============================== RESEARCH ============================== -->
@@ -201,10 +222,19 @@
           <p>
             In a mixture-of-experts model, each token's route is a point in a simplex of expert patterns. When is a
             routing rule optimal, and how can every device stay balanced on every batch without retraining or dropping
-            tokens? I study this in theory, through prices on groups of experts that move tokens between patterns,
-            and on open MoE models with recorded user-conversation traffic.
+            tokens? Writing routes as patterns of experts per group, with prices on groups that move tokens between
+            patterns, I show exactly when the deployed DeepSeek-V3-style rule is score-optimal, and that no price or
+            fixed bias on it can guarantee balanced loads at the best balanced score. <strong>HYPERSPACE</strong>
+            solves a linear program over patterns for each batch and rounds its few fractional tokens jointly.
           </p>
-          <p class="status">Manuscript under review.</p>
+          <ul class="pubs compact">
+            <li>
+              <span class="ptitle">Optimality and Load Balance of Group-Limited Routing in Mixture-of-Experts</span>
+              <span class="authors"><b>Woojoo Na</b>, Jennifer Dy</span>
+              <span class="venue">ICLR 2027</span>
+              <span class="result">Every group stays within 2K&minus;2 assignments of its target on every batch, with routing score at least the balanced LP bound, no retraining and no dropped tokens.</span>
+            </li>
+          </ul>
         </div>
         <figure class="fig" data-fig="moe">
           <canvas aria-label="Animation: tokens assigned to four expert groups; group prices rise on overloaded groups until every group meets its target load." role="img"></canvas>
@@ -231,7 +261,7 @@
             averaged loss and to the one-step generator's error, and show why a small loss can still leave a poor
             generator.
           </p>
-          <p class="status">Manuscript under review.</p>
+          <p class="status">Manuscript in preparation.</p>
         </div>
         <figure class="fig" data-fig="noise">
           <canvas aria-label="Animation: a two-dimensional data distribution blurred by Gaussian noise of increasing level sigma, and the one-step jump from the highest noise level back to data." role="img"></canvas>
@@ -252,6 +282,27 @@
       <h2>Publications</h2>
 
       <ul class="pubs full">
+        <li class="pub">
+          <img class="thumb" src="images/hyperspace.png" alt="" loading="lazy">
+          <div>
+            <span class="ptitle">Optimality and Load Balance of Group-Limited Routing in Mixture-of-Experts</span>
+            <span class="authors"><b>Woojoo Na</b>, Jennifer Dy</span>
+            <span class="venue">International Conference on Learning Representations (ICLR), 2027</span>
+            <details>
+              <summary>Summary</summary>
+              <p>
+                Group-limited routing in mixture-of-experts language models bounds how many device groups a token
+                may use, but not how much work each group receives. The paper characterizes exactly when the
+                deployed DeepSeek-V3-style rule is score-optimal, shows that no group price or fixed bias on it can
+                guarantee balanced loads at the best balanced score, and gives <b>HYPERSPACE</b>, an inference-time
+                router that solves a linear program over route patterns for each batch. Joint rounding keeps every
+                group within 2K&minus;2 assignments of its target with routing score at least the balanced LP bound,
+                with no retraining and no dropped tokens; it is evaluated on 159,776 recorded batches of user
+                conversations from two open MoE models and on eight text domains.
+              </p>
+            </details>
+          </div>
+        </li>
         <li class="pub">
           <img class="thumb" src="images/itspace.png" alt="" loading="lazy">
           <div>
@@ -346,21 +397,9 @@
       </ul>
     </section>
 
-    <!-- ============================== NEWS + TALKS ============================== -->
+    <!-- ============================== TALKS + EDUCATION ============================== -->
     <div class="two-col">
-      <section id="news" class="block">
-        <h2>News</h2>
-        <ul class="news">
-          <li><time>Jul 2026</time><span>Presented <b>ITSPACE</b> as a poster at ICML 2026 in Seoul. <a href="https://arxiv.org/abs/2606.30523">arXiv</a></span></li>
-          <li><time>May 2026</time><span><b>ITSPACE</b> was accepted at ICML 2026. <a href="https://openreview.net/forum?id=BdCjuNqZst">OpenReview</a></span></li>
-          <li><time>Sep 2024</time><span>Joined <a href="https://www.northeastern.edu/">Northeastern University</a> as a PhD student.</span></li>
-          <li><time>Aug 2021</time><span>Discharged from the Korean Army as Sergeant after 18 months of service.</span></li>
-          <li><time>Feb 2020</time><span>Joined the Korean Army to serve as a fire direction operator in artillery.</span></li>
-          <li><time>Jan 2020</time><span>Presented our cryptography work at <a href="https://cms.ewha.ac.kr/user/indexSub.action?codyMenuSeq=9524012&amp;siteId=hsl&amp;menuUIType=top">Ewha Womans University</a>.</span></li>
-          <li><time>Dec 2019</time><span>Presented at the <a href="https://malb.io/imacc2019/">17th IMA International Conference on Cryptography and Coding</a>.</span></li>
-          <li><time>Jul 2019</time><span>Graduated from <a href="https://www.ox.ac.uk/">the University of Oxford</a> with a B.A. (Hons) in Mathematics.</span></li>
-        </ul>
-      </section>
+
 
       <section id="talks" class="block">
         <h2>Talks</h2>
@@ -378,8 +417,10 @@
             <span class="tmeta">17th IMA International Conference on Cryptography and Coding &middot; Dec 2019</span>
           </li>
         </ul>
+      </section>
 
-        <h2 class="mt">Education</h2>
+      <section id="education" class="block">
+        <h2>Education</h2>
         <ul class="talks">
           <li>
             <span class="ttitle">Ph.D. in Electrical and Computer Engineering</span>
@@ -399,6 +440,6 @@
     <a href="#" class="totop">Back to top &uarr;</a>
   </footer>
 
-  <script src="js/figures.js?v=202611241100" defer></script>
+  <script src="js/figures.js?v=202612171300" defer></script>
 </body>
 </html>
